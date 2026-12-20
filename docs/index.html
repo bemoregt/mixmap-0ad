@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼합 맵 — 0 A.D. 랜덤맵 두 개를 섞어 새 맵 만들기</title>
+<meta name="description" content="0 A.D.의 랜덤맵 82개 중 두 개를 시작할 때마다 골라 섞어 새 맵을 만드는 모드. brew 한 줄로 설치.">
+<meta property="og:title" content="혼합 맵 — 0 A.D. 랜덤맵 두 개를 섞어 새 맵 만들기">
+<meta property="og:description" content="랜덤맵 82개 중 두 개를 골라 섞는 0 A.D. 모드. 조합만 3,321가지.">
+<style>
+  :root { --bg:#0f1511; --panel:#17201a; --border:#2b3a30; --text:#eef4ef; --dim:#a9b8ad; --accent:#7ed39a; --soft:#b9ecc9; --warn:#e8c46a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 24px; }
+  header { padding:88px 0 48px; text-align:center; }
+  h1 { font-size:clamp(2rem,5vw,2.8rem); margin:0 0 16px; letter-spacing:-0.01em; text-wrap:balance; }
+  .tag { color:var(--dim); font-size:1.15rem; max-width:620px; margin:0 auto 36px; }
+  .install { display:inline-flex; align-items:center; gap:12px; background:var(--panel);
+    border:1px solid var(--border); border-radius:12px; padding:14px 10px 14px 20px; max-width:100%; }
+  .install code { font-family:"SF Mono",Menlo,monospace; color:var(--soft); white-space:nowrap; overflow-x:auto; }
+  button { background:var(--accent); color:#06210f; border:0; border-radius:8px; padding:9px 16px;
+    font-weight:700; cursor:pointer; font-size:.9rem; }
+  button:focus-visible { outline:2px solid var(--soft); outline-offset:2px; }
+  .sub { color:var(--dim); font-size:.92rem; margin-top:14px; }
+  section { padding:40px 0; border-top:1px solid var(--border); }
+  h2 { font-size:1.5rem; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 8px; font-size:1.05rem; color:var(--soft); }
+  .card p { margin:0; color:var(--dim); font-size:.97rem; }
+  .num { font-size:2.4rem; font-weight:700; color:var(--accent); line-height:1.1; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+    overflow-x:auto; color:var(--soft); font-family:"SF Mono",Menlo,monospace; font-size:.95rem; }
+  ul { color:var(--dim); padding-left:1.2em; }
+  li { margin:6px 0; }
+  .warn li::marker { color:var(--warn); }
+  footer { padding:36px 0 64px; color:var(--dim); font-size:.9rem; text-align:center; border-top:1px solid var(--border); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>혼합 맵</h1>
+  <p class="tag">0 A.D.의 랜덤맵 두 개를 시작할 때마다 무작위로 골라 섞어서, 한 번도 본 적 없는 새 맵을 만듭니다.</p>
+  <div class="install">
+    <code id="cmd">brew install --cask bemoregt/tap/mixmap-0ad</code>
+    <button id="copy" type="button">복사</button>
+  </div>
+  <p class="sub">0 A.D. 0.28.0 필요 · macOS</p>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="grid">
+      <div class="card"><div class="num">82</div><h3>바탕이 되는 맵</h3><p>기본 게임의 랜덤맵 중 시험용을 뺀 전부.</p></div>
+      <div class="card"><div class="num">3,321</div><h3>서로 다른 두 맵 조합</h3><p>어느 쪽이 바탕이냐까지 따지면 6,642가지. 바이옴과 플레이어 배치는 별도.</p></div>
+      <div class="card"><div class="num">2~8</div><h3>플레이어</h3><p>플레이어 수와 맵 크기는 마음대로. 128~256칸에서 시험했습니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>이렇게 섞입니다</h2>
+    <div class="grid">
+      <div class="card"><h3>구름 모양으로 나눠 입힘</h3><p>한쪽 맵을 바탕으로 두고, 노이즈로 그린 구역 안에 다른 맵의 높낮이·땅 무늬·나무·광물을 옮깁니다.</p></div>
+      <div class="card"><h3>시작 기지는 그대로</h3><p>플레이어 시작 지점 둘레는 항상 바탕 맵 그대로라 기지가 물에 잠기거나 산에 묻히지 않습니다.</p></div>
+      <div class="card"><h3>수면 높이 맞춤</h3><p>맵마다 물 높이가 달라서, 섞을 때 두 맵의 수면을 맞춥니다.</p></div>
+      <div class="card"><h3>실패해도 다시</h3><p>어떤 조합이 만들어지지 않으면 자동으로 다른 조합을 골라 다시 시도합니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>실행</h2>
+<pre>mixmap-0ad        # 2~8명 무작위, 나머지는 very easy AI, 맵 전체 공개
+mixmap-0ad 4      # 4명으로 시작</pre>
+    <p style="color:var(--dim)">게임 안에서 고르려면 설정 → 모드 선택에서 <b>mixmap</b>을 켜고, 새 게임의 맵 유형 <b>랜덤</b> → <b>혼합 맵 (두 맵을 섞기)</b>를 선택하세요. 어느 두 맵이 섞였는지는 게임 로그(<code>mainlog.html</code>)의 <code>MIX pair</code> 줄에 남습니다.</p>
+  </section>
+
+  <section>
+    <h2>알아 둘 점</h2>
+    <ul class="warn">
+      <li>지형이 가파르거나 어색할 수 있습니다. 난이도와 균형은 점검하지 않았습니다.</li>
+      <li>섬 맵과 육지 맵이 섞이면 플레이어끼리 육로로 만나지 못할 수 있습니다.</li>
+      <li>두 맵을 모두 만들기 때문에 시작할 때 평소보다 오래 걸립니다.</li>
+      <li>0.28.0에서만 확인했습니다.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  삭제: <code>brew uninstall --cask mixmap-0ad</code><br>
+  비공식 팬 제작물입니다. 0 A.D.는 Wildfire Games의 작품입니다. ·
+  <a href="https://github.com/bemoregt/mixmap-0ad">GitHub</a>
+</footer>
+<script>
+  document.getElementById('copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); this.textContent = '복사됨'; }
+    catch (e) { this.textContent = '직접 선택해 복사'; }
+    setTimeout(() => { this.textContent = '복사'; }, 1800);
+  });
+</script>
+</body>
+</html>
