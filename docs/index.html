@@ -6,6 +6,7 @@
 <title>혼합 맵 — 0 A.D. 랜덤맵 두 개를 섞어 새 맵 만들기</title>
 <meta name="description" content="0 A.D.의 랜덤맵 82개 중 두 개를 시작할 때마다 골라 섞어 새 맵을 만드는 모드. brew 한 줄로 설치.">
 <meta property="og:title" content="혼합 맵 — 0 A.D. 랜덤맵 두 개를 섞어 새 맵 만들기">
+<meta property="og:image" content="https://bemoregt.github.io/mixmap-0ad/assets/oasis.jpg">
 <meta property="og:description" content="랜덤맵 82개 중 두 개를 골라 섞는 0 A.D. 모드. 조합만 3,321가지.">
 <style>
   :root { --bg:#0f1511; --panel:#17201a; --border:#2b3a30; --text:#eef4ef; --dim:#a9b8ad; --accent:#7ed39a; --soft:#b9ecc9; --warn:#e8c46a; }
@@ -35,6 +36,11 @@
   ul { color:var(--dim); padding-left:1.2em; }
   li { margin:6px 0; }
   .warn li::marker { color:var(--warn); }
+  figure { margin:0; background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:12px 16px; color:var(--dim); font-size:.93rem; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:16px; }
+  .shots.top { margin-top:0; }
   footer { padding:36px 0 64px; color:var(--dim); font-size:.9rem; text-align:center; border-top:1px solid var(--border); }
   a { color:var(--accent); }
 </style>
@@ -56,6 +62,24 @@
       <div class="card"><div class="num">82</div><h3>바탕이 되는 맵</h3><p>기본 게임의 랜덤맵 중 시험용을 뺀 전부.</p></div>
       <div class="card"><div class="num">3,321</div><h3>서로 다른 두 맵 조합</h3><p>어느 쪽이 바탕이냐까지 따지면 6,642가지. 바이옴과 플레이어 배치는 별도.</p></div>
       <div class="card"><div class="num">2~8</div><h3>플레이어</h3><p>플레이어 수와 맵 크기는 마음대로. 128~256칸에서 시험했습니다.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>실제 화면</h2>
+    <figure>
+      <img src="assets/oasis.jpg" alt="오아시스와 사막이 섞인 혼합 맵 게임 화면" loading="lazy">
+      <figcaption>사막 맵의 오아시스에 다른 맵의 지형이 이어진 모습. 미니맵에 플레이어 4명의 기지가 보입니다.</figcaption>
+    </figure>
+    <div class="shots">
+      <figure>
+        <img src="assets/mountain.jpg" alt="가을 숲 한가운데 솟은 눈 덮인 산" loading="lazy">
+        <figcaption>가을 숲 지형 한가운데에 눈 덮인 산악 지형이 섞인 예. 이렇게 가파른 조합도 나옵니다.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/loading.jpg" alt="혼합 맵 생성 중 로딩 화면" loading="lazy">
+        <figcaption>맵을 만드는 중의 로딩 화면. 어느 두 맵을 섞는지가 로그에 남습니다. (oasis + gear)</figcaption>
+      </figure>
     </div>
   </section>
 
